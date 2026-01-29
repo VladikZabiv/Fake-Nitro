@@ -1,0 +1,2 @@
+# Fake-Nitro
+USE ONLY WITH YOUR FRIEND
