@@ -1,2 +1,2 @@
-# Fake-Nitro
+#Discord-Nitro
 USE ONLY WITH YOUR FRIEND
