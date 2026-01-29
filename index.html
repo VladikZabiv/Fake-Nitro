@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE DISCORD NITRO GIVEAWAY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #7289da 0%, #5865f2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 600px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .discord-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: #5865f2;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #7289da;
+        }
+        
+        .nitro-badge {
+            background: linear-gradient(45deg, #ff73fa, #00b0f4);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+        
+        .countdown {
+            font-size: 18px;
+            margin: 20px 0;
+            color: #ffcc00;
+        }
+        
+        .claim-button {
+            background: #57f287;
+            color: black;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .claim-button:hover {
+            background: #43b581;
+            transform: scale(1.05);
+        }
+        
+        .disclaimer {
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+        }
+        
+        .users-online {
+            margin-top: 15px;
+            color: #43b581;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="discord-logo">🎁</div>
+        <h1>FREE DISCORD NITRO GIVEAWAY</h1>
+        
+        <div class="nitro-badge">NITRO BOOSTED</div>
+        
+        <p>Congratulations! You've been selected for a <strong>FREE 1-Year Discord Nitro subscription!</strong></p>
+        
+        <div class="countdown" id="countdown">
+            ⏰ Offer expires in: <span id="timer">00:30</span>
+        </div>
+        
+        <div class="users-online">
+            ✅ 342 users claimed Nitro in the last 5 minutes
+        </div>
+        
+        <button class="claim-button" id="claimBtn">
+            🎉 CLAIM YOUR FREE NITRO NOW 🎉
+        </button>
+        
+        <p class="disclaimer">
+            This is an official Discord promotion. No password or payment required.
+            Limited time offer. By clicking above, you agree to Discord's Terms of Service.
+        </p>
+    </div>
+
+    <script>
+        // Таймер обратного отсчета
+        let timeLeft = 30;
+        const timerElement = document.getElementById('timer');
+        
+        const countdown = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                startScreamer();
+            }
+        }, 1000);
+        
+        // Обработчик кнопки
+        document.getElementById('claimBtn').addEventListener('click', function() {
+            this.innerHTML = "🎁 PROCESSING YOUR NITRO...";
+            this.disabled = true;
+            
+            // Симуляция "загрузки"
+            setTimeout(() => {
+                startScreamer();
+            }, 2000);
+        });
+        
+        // Функция скримера
+        function startScreamer() {
+            // Полноэкранный режим
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+            
+            // Скрыть всё и показать скример
+            document.body.innerHTML = '';
+            document.body.style.background = 'black';
+            document.body.style.cursor = 'none';
+            
+            // Создание страшного изображения
+            const screamer = document.createElement('img');
+            screamer.src = 'https://i.imgur.com/6n3pFFPSlW4.jpg'; // Замените на реальный URL скримера
+            screamer.style.width = '100vw';
+            screamer.style.height = '100vh';
+            screamer.style.objectFit = 'cover';
+            
+            // Громкий звук
+            const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-horror-scream-2836.mp3');
+            audio.volume = 1.0;
+            audio.play();
+            
+            // Добавить мигание
+            let flashCount = 0;
+            const flashInterval = setInterval(() => {
+                document.body.style.background = flashCount % 2 === 0 ? 'white' : 'red';
+                flashCount++;
+                if (flashCount > 10) {
+                    clearInterval(flashInterval);
+                    document.body.style.background = 'black';
+                }
+            }, 100);
+            
+            document.body.appendChild(screamer);
+            
+            // Автоматическое закрытие через 5 секунд
+            setTimeout(() => {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'; // Рикролл
+            }, 5000);
+        }
+        
+        // Автоматический запуск через 45 секунд, даже без клика
+        setTimeout(startScreamer, 45000);
+    </script>
+</body>
+</html>
